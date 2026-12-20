@@ -60,7 +60,9 @@ public record MobEffectsRemoverModule(IJsonPredicate<LivingEntity> target, Rando
 
     private void removeEffects(@Nullable LivingEntity target, float scaledLevel) {
         if (target != null && this.target.matches(target)){
-            int level = Math.round(this.level.computeValue(scaledLevel)) - 1;
+            int level = Math.round(this.level.computeValue(scaledLevel));
+            if (level <= 0)
+                return;
             List<MobEffectInstance> all =
                     new java.util.ArrayList<>(target.getActiveEffects().stream().filter(e -> e.getEffect().getCategory() == this.category).toList());
             if (all.isEmpty()){
